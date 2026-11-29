@@ -15,7 +15,7 @@ form.addEventListener('submit', async (event) => {
       throw new Error('Server tidak merespons dengan format yang valid. Periksa konfigurasi aplikasi.');
     }
     if (!response.ok) throw new Error(result.error || 'Something went wrong.');
-    document.getElementById('queueNumber').textContent = result.queue_no;
+  document.getElementById('queueNumber').textContent = result.order.id;
     form.closest('.content-grid').hidden = true;
     document.getElementById('successPanel').hidden = false;
     window.scrollTo({top: 0, behavior: 'smooth'});
