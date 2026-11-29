@@ -6,7 +6,7 @@ form.addEventListener('submit', async (event) => {
   button.disabled = true; button.innerHTML = 'Submitting...';
   const data = Object.fromEntries(new FormData(form).entries());
   try {
-    const response = await fetch('/api/submit-request', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+    const response = await fetch('/api/submit-request.js', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
     const responseText = await response.text();
     let result = {};
     try {
