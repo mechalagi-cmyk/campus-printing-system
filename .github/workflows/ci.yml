@@ -1,0 +1,35 @@
+
+name: PrintU CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  php-lint:
+    name: PHP Syntax Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Check PHP syntax
+        run: |
+          if find src -type f -name '*.php' | grep -q .; then
+            find src -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+          else
+            echo "No PHP files yet. Syntax check will run when PHP files are added."
+          fi
