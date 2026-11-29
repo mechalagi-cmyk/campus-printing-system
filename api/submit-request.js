@@ -1,12 +1,11 @@
+
 import { createClient } from '@supabase/supabase-js';
 
 export default async function handler(req, res) {
-  // Only accept POST requests
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Check Supabase configuration
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -16,9 +15,9 @@ export default async function handler(req, res) {
     });
   }
 
-  // Read data from the student order form
   const {
     student_name,
+    student_id,
     email,
     document_name,
     print_type,
@@ -31,10 +30,9 @@ export default async function handler(req, res) {
     notes
   } = req.body || {};
 
-  // Validate required text fields
   const requiredFields = [
     student_name,
-    email,
+    student_id,
     document_name,
     print_type,
     paper_size,
@@ -50,7 +48,6 @@ export default async function handler(req, res) {
     });
   }
 
-  // Validate page and copy counts
   const pageCount = Number(number_of_pages ?? pages ?? 1);
   const copyCount = Number(copies ?? 1);
 
@@ -66,10 +63,10 @@ export default async function handler(req, res) {
     });
   }
 
-  // Map form fields to the print_orders table
   const payload = {
     customer_name: student_name.trim(),
-    customer_email: email.trim(),
+    student_id: student_id.trim(),
+    customer_email: typeof email === 'string' ? email.trim() : '',
     document_name: document_name.trim(),
     print_type: print_type.trim(),
     paper_size: paper_size.trim(),
@@ -87,7 +84,7 @@ export default async function handler(req, res) {
     const { data, error } = await supabase
       .from('print_orders')
       .insert(payload)
-      .select('id, order_status, created_at')
+      .select('id, student_id, order_status, created_at')
       .single();
 
     if (error) {

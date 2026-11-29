@@ -11,7 +11,12 @@
 <body>
   <nav class="nav">
     <a class="brand" href="#"><span class="brand-mark">C</span><span>campus<span class="brand-light">print</span></span></a>
-    <div class="nav-right"><span class="open-indicator"></span><span>Print service portal</span><a href="/admin.html" class="admin-link">Admin portal <span>↗</span></a></div>
+    <div class="nav-right">
+  <span class="open-indicator"></span>
+  <span>Print service portal</span>
+  <a href="/track-order.html" class="admin-link">Track Order ↗</a>
+  <a href="/admin.html" class="admin-link">Admin portal ↗</a>
+</div>
   </nav>
   <main>
     <section class="hero">
@@ -45,6 +50,7 @@
         <div class="form-heading"><div><span class="form-kicker">PRINT CONFIGURATION</span><h3>What do you need?</h3></div><span class="required-note">* Required fields</span></div>
         <div class="field-grid">
           <label class="field full"><span>Document name <i>*</i></span><input name="document_name" placeholder="e.g. Research Proposal.pdf" required maxlength="180"></label>
+
           <label class="field"><span>Print type <i>*</i></span><select name="print_type" required><option value="">Choose type</option><option>Document</option><option>Presentation / Slides</option><option>Photo</option><option>Poster</option><option>Other</option></select></label>
           <label class="field"><span>Paper size <i>*</i></span><select name="paper_size" required><option value="">Choose size</option><option>A4</option><option>F4 / Folio</option><option>A3</option><option>A5</option></select></label>
           <label class="field"><span>Paper type <i>*</i></span><select name="paper_type" required><option value="">Choose paper</option><option>HVS 70 gsm</option><option>HVS 80 gsm</option><option>Art Paper</option><option>Photo Paper</option><option>Buffalo</option></select></label>
@@ -56,8 +62,9 @@
         <p class="form-error" id="formError" role="alert"></p>
       </form>
     </section>
-    <section id="successPanel" class="success-panel" hidden><div class="success-icon">✓</div><div><span class="form-kicker">REQUEST RECEIVED</span><h2>Your place is in line.</h2><p>Keep this number and show it to the print desk when collecting your documents.</p></div><div class="queue-ticket"><span>YOUR QUEUE NUMBER</span><strong id="queueNumber">A-001</strong><small>CampusPrint · Print request</small></div><button id="newRequest" class="outline-btn">Create another request ↗</button></section>
-  </main>
+    <section id="successPanel" class="success-panel" hidden><div class="success-icon">✓</div><div><span class="form-kicker">REQUEST RECEIVED</span><h2>Your place is in line.</h2><p>Keep this number and show it to the print desk when collecting your documents.</p></div><div class="queue-ticket"><span>YOUR ORDER ID</span><strong id="queueNumber">A-001</strong><small>CampusPrint · Print request</small></div><button id="newRequest" class="outline-btn">Create another request ↗</button></section>
+<a href="/track-order.html" class="outline-btn">Track my order →</a>  
+</main>
   <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>campus<span class="brand-light">print</span></span></a><span>Made for a smoother campus day.</span><span>© 2026 CampusPrint</span></footer>
   <script src="/app.js"></script>
 </body></html>
