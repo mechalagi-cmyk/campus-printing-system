@@ -17,6 +17,11 @@ const mimeTypes = {
 
 const apiRoutes = {
   '/api/submit-request': './api/submit-request.js',
+  '/api/submit-request.js': './api/submit-request.js',
+
+  '/api/create-upload': './api/create-upload.js',
+  '/api/create-upload.js': './api/create-upload.js',
+
   '/api/track-order': './api/track-order.js',
 };
 
