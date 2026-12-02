@@ -122,7 +122,7 @@ form.addEventListener('submit', async (event) => {
       throw new Error(result.error || 'Order submission failed.');
     }
 
-    document.getElementById('queueNumber').textContent = result.order.id;
+   document.getElementById('queueNumber').textContent = result.order.queue_code;
     form.closest('.content-grid').hidden = true;
     document.getElementById('successPanel').hidden = false;
 

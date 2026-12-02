@@ -123,7 +123,7 @@ export default async function handler(req, res) {
     const { data, error } = await supabase
       .from('print_orders')
       .insert(payload)
-      .select('id, student_id, order_status, created_at')
+      .select('id, student_id, queue_code, order_status, created_at')
       .single();
 
     if (error) {
