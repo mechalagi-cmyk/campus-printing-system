@@ -23,6 +23,7 @@ const apiRoutes = {
   '/api/create-upload.js': './api/create-upload.js',
 
   '/api/track-order': './api/track-order.js',
+'/api/order-history': './api/order-history.js',
 };
 
 const server = http.createServer(async (req, res) => {

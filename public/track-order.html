@@ -5,16 +5,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d35">
-  <title>Track Order — CampusPrint</title>
+ <title>Find My Order Codes — PrintU</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+
   <style>
+
+    .copy-code-button {
+  padding: 9px 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: white;
+  color: #101d35;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-code-button:hover {
+  background: #edf2fb;
+}
     .tracking-wrap {
-      max-width: 680px;
+      max-width: 760px;
       margin: 65px auto;
       padding: 0 24px;
     }
+
     .tracking-card {
       background: white;
       border: 1px solid #e5e9ef;
@@ -22,27 +41,32 @@
       padding: 32px;
       box-shadow: 0 12px 35px rgba(16,29,53,.06);
     }
+
     .tracking-card h1 {
       color: #101d35;
       font-family: Manrope, sans-serif;
       font-size: 30px;
       margin: 8px 0;
     }
+
     .tracking-card p {
       color: #68758a;
       line-height: 1.6;
     }
+
     .tracking-form {
       display: grid;
       gap: 16px;
       margin-top: 26px;
     }
+
     .tracking-form label {
       display: grid;
       gap: 8px;
       color: #101d35;
       font-weight: 600;
     }
+
     .tracking-form input {
       width: 100%;
       padding: 14px;
@@ -51,6 +75,7 @@
       font: inherit;
       box-sizing: border-box;
     }
+
     .tracking-form button {
       padding: 15px;
       border: 0;
@@ -61,28 +86,72 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tracking-result {
-      margin-top: 24px;
-      padding: 22px;
+
+    .tracking-form button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .tracking-error {
+      color: #b42318 !important;
+      margin-top: 15px;
+    }
+
+    .orders-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .order-item {
       border: 1px solid #e5e9ef;
       border-radius: 12px;
+      padding: 22px;
     }
-    .tracking-result h2 {
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .queue-code {
       color: #101d35;
-      margin-top: 0;
+      font-family: Manrope, sans-serif;
+      font-size: 18px;
+      font-weight: 800;
     }
+
     .tracking-status {
       display: inline-block;
       padding: 7px 12px;
       background: #edf2fb;
       color: #244b82;
       border-radius: 20px;
+      font-size: 13px;
       font-weight: 700;
     }
-    .tracking-error {
-      color: #b42318;
-      margin-top: 15px;
+
+    .order-item p {
+      margin: 8px 0;
+      font-size: 14px;
     }
+
+    .order-item strong {
+      color: #101d35;
+    }
+
+    .empty-state {
+      padding: 24px;
+      text-align: center;
+      background: #f7f9fc;
+      border-radius: 12px;
+      color: #68758a;
+    }
+
     .back-link {
       display: inline-block;
       margin-top: 22px;
@@ -90,17 +159,34 @@
       text-decoration: none;
       font-weight: 600;
     }
+
     [hidden] {
       display: none !important;
     }
+
+    @media (max-width: 600px) {
+      .tracking-wrap {
+        margin: 35px auto;
+      }
+
+      .tracking-card {
+        padding: 22px;
+      }
+
+      .tracking-card h1 {
+        font-size: 25px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <nav class="nav">
     <a class="brand" href="/">
       <span class="brand-mark">C</span>
       <span>campus<span class="brand-light">print</span></span>
     </a>
+
     <div class="nav-right">
       <a href="/" class="admin-link">Home ↗</a>
     </div>
@@ -108,32 +194,35 @@
 
   <main class="tracking-wrap">
     <section class="tracking-card">
-      <div class="eyebrow dark">ORDER TRACKING</div>
-      <h1>Track your order.</h1>
-      <p>Enter your Order ID and Student ID to check the latest progress of your printing request.</p>
+<div class="eyebrow dark">NEED YOUR ORDER CODE?</div>
+
+<h1>Find your order codes.</h1>
+
+<p>
+  Forgot your order code? Enter the email address you used
+  when placing your order to find all your previous printing orders.
+</p>
 
       <form id="trackingForm" class="tracking-form">
         <label>
-          Order ID
-          <input id="orderId" type="text" placeholder="Paste your Order ID" required>
+          Email Address
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter your registered email"
+            required
+          >
         </label>
 
-        <label>
-          Student ID / NIM
-          <input id="studentId" type="text" placeholder="Enter your NIM" required>
-        </label>
-
-        <button type="submit" id="trackButton">Track my order →</button>
+        <button type="submit" id="trackButton">
+          Find my order codes →
+        </button>
       </form>
 
       <p id="trackingError" class="tracking-error" role="alert"></p>
 
-      <section id="trackingResult" class="tracking-result" hidden>
-        <h2>Order details</h2>
-        <p>Order ID: <strong id="resultOrderId"></strong></p>
-        <p>Document: <strong id="resultDocument"></strong></p>
-        <p>Status: <span id="resultStatus" class="tracking-status"></span></p>
-        <p>Submitted: <strong id="resultDate"></strong></p>
+      <section id="trackingResult" hidden>
+        <div class="orders-list" id="ordersList"></div>
       </section>
 
       <a href="/" class="back-link">← Back to homepage</a>
@@ -144,49 +233,125 @@
     const trackingForm = document.getElementById('trackingForm');
     const trackingError = document.getElementById('trackingError');
     const trackingResult = document.getElementById('trackingResult');
+    const ordersList = document.getElementById('ordersList');
     const trackButton = document.getElementById('trackButton');
+
+    function addDetail(container, label, value) {
+      const paragraph = document.createElement('p');
+      const strong = document.createElement('strong');
+
+      strong.textContent = label + ': ';
+
+      paragraph.appendChild(strong);
+      paragraph.appendChild(
+        document.createTextNode(value || '-')
+      );
+
+      container.appendChild(paragraph);
+    }
 
     trackingForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       trackingError.textContent = '';
       trackingResult.hidden = true;
+      ordersList.replaceChildren();
+
       trackButton.disabled = true;
-      trackButton.textContent = 'Checking...';
+      trackButton.textContent = 'Loading orders...';
 
       try {
-        const response = await fetch('/api/track-order', {
+        const response = await fetch('/api/order-history', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            order_id: document.getElementById('orderId').value.trim(),
-            student_id: document.getElementById('studentId').value.trim()
+            email: document.getElementById('email').value.trim()
           })
         });
 
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Could not find your order.');
+          throw new Error(
+            result.error || 'Could not retrieve your orders.'
+          );
         }
 
-        const order = result.order;
+        if (!result.orders || result.orders.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'No orders found for this email address.';
+          ordersList.appendChild(empty);
+        } else {
+          result.orders.forEach((order) => {
+            const card = document.createElement('article');
+            card.className = 'order-item';
 
-        document.getElementById('resultOrderId').textContent = order.id;
-        document.getElementById('resultDocument').textContent = order.document_name;
-        document.getElementById('resultStatus').textContent = order.order_status;
-        document.getElementById('resultDate').textContent =
-          new Date(order.created_at).toLocaleString('id-ID');
+const top = document.createElement('div');
+top.className = 'order-top';
+
+const queueCode = document.createElement('span');
+queueCode.className = 'queue-code';
+queueCode.textContent = order.queue_code || 'Code unavailable';
+
+const status = document.createElement('span');
+status.className = 'tracking-status';
+status.textContent = order.order_status || 'Unknown';
+
+top.appendChild(queueCode);
+top.appendChild(status);
+card.appendChild(top);
+
+// Copy order code button
+const copyButton = document.createElement('button');
+copyButton.className = 'copy-code-button';
+copyButton.type = 'button';
+copyButton.textContent = 'Copy Code';
+
+copyButton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(order.queue_code);
+    copyButton.textContent = 'Copied!';
+
+    setTimeout(() => {
+      copyButton.textContent = 'Copy Code';
+    }, 2000);
+
+  } catch (error) {
+    copyButton.textContent = 'Copy failed';
+  }
+});
+
+card.appendChild(copyButton);
+
+
+            addDetail(card, 'Document', order.document_name);
+            addDetail(card, 'Print type', order.print_type);
+            addDetail(card, 'Paper size', order.paper_size);
+            addDetail(card, 'Copies', order.number_of_copies);
+
+            addDetail(
+              card,
+              'Submitted',
+              order.created_at
+                ? new Date(order.created_at).toLocaleString('id-ID')
+                : '-'
+            );
+
+            ordersList.appendChild(card);
+          });
+        }
 
         trackingResult.hidden = false;
 
       } catch (error) {
         trackingError.textContent = error.message;
+
       } finally {
         trackButton.disabled = false;
-        trackButton.textContent = 'Track my order →';
+        trackButton.textContent = 'View my orders →';
       }
     });
   </script>

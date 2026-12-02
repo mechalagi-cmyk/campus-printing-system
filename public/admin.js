@@ -157,7 +157,7 @@ function renderRows() {
   document.getElementById('requestRows').innerHTML = rows.length
     ? rows.map(r => `
       <tr>
-        <td><b class="queue-chip">${escapeHtml(String(r.id).slice(0, 8))}</b></td>
+        <td><b class="queue-chip">${escapeHtml(r.queue_code || 'N/A')}</b></td>
         <td>
           <b>${escapeHtml(r.customer_name)}</b>
           <small>${escapeHtml(r.customer_email)}</small>
