@@ -13,23 +13,29 @@ on:
       - develop
 
 jobs:
-  php-lint:
-    name: PHP Syntax Check
+  node-check:
+    name: Node.js and JavaScript Checks
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          php-version: '8.3'
+          node-version: 20
+          cache: npm
 
-      - name: Check PHP syntax
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate package.json
+        run: node -e "JSON.parse(require('fs').readFileSync('package.json', 'utf8'))"
+
+      - name: Check server.js syntax
+        run: node --check server.js
+
+      - name: Check API and frontend JavaScript syntax
         run: |
-          if find src -type f -name '*.php' | grep -q .; then
-            find src -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
-          else
-            echo "No PHP files yet. Syntax check will run when PHP files are added."
-          fi
+          find api public -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
