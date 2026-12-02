@@ -1,6 +1,8 @@
 
 import { createClient } from '@supabase/supabase-js';
 
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -27,7 +29,10 @@ export default async function handler(req, res) {
     number_of_pages,
     pages,
     copies,
-    notes
+    notes,
+    file_path,
+    file_name,
+    file_size
   } = req.body || {};
 
   const requiredFields = [
@@ -50,6 +55,7 @@ export default async function handler(req, res) {
 
   const pageCount = Number(number_of_pages ?? pages ?? 1);
   const copyCount = Number(copies ?? 1);
+  const uploadedFileSize = Number(file_size);
 
   if (!Number.isInteger(pageCount) || pageCount < 1) {
     return res.status(400).json({
@@ -63,23 +69,56 @@ export default async function handler(req, res) {
     });
   }
 
-  const payload = {
-    customer_name: student_name.trim(),
-    student_id: student_id.trim(),
-    customer_email: typeof email === 'string' ? email.trim() : '',
-    document_name: document_name.trim(),
-    print_type: print_type.trim(),
-    paper_size: paper_size.trim(),
-    paper_type: paper_type.trim(),
-    ink_color: ink_type.trim(),
-    number_of_pages: pageCount,
-    number_of_copies: copyCount,
-    additional_notes: typeof notes === 'string' ? notes.trim() : '',
-    order_status: 'Pending'
-  };
+  if (
+    typeof file_name !== 'string' ||
+    !file_name.trim() ||
+    typeof file_path !== 'string' ||
+    !/^orders\/[0-9a-f-]{36}\.(pdf|doc|docx)$/i.test(file_path) ||
+    !Number.isInteger(uploadedFileSize) ||
+    uploadedFileSize < 1 ||
+    uploadedFileSize > MAX_FILE_SIZE
+  ) {
+    return res.status(400).json({
+      error: 'Uploaded file information is invalid.'
+    });
+  }
 
   try {
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    const { data: uploadedFile, error: fileCheckError } = await supabase.storage
+      .from('print-files')
+      .list('orders', {
+        search: file_path.split('/').pop()
+      });
+
+    if (
+      fileCheckError ||
+      !uploadedFile ||
+      !uploadedFile.some(item => item.name === file_path.split('/').pop())
+    ) {
+      return res.status(400).json({
+        error: 'Uploaded file could not be verified. Please upload again.'
+      });
+    }
+
+    const payload = {
+      customer_name: student_name.trim(),
+      student_id: student_id.trim(),
+      customer_email: typeof email === 'string' ? email.trim() : '',
+      document_name: document_name.trim(),
+      print_type: print_type.trim(),
+      paper_size: paper_size.trim(),
+      paper_type: paper_type.trim(),
+      ink_color: ink_type.trim(),
+      number_of_pages: pageCount,
+      number_of_copies: copyCount,
+      additional_notes: typeof notes === 'string' ? notes.trim() : '',
+      order_status: 'Pending',
+      file_path,
+      file_name: file_name.trim(),
+      file_size: uploadedFileSize
+    };
 
     const { data, error } = await supabase
       .from('print_orders')
