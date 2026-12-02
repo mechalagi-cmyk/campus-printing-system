@@ -162,10 +162,17 @@ function renderRows() {
           <b>${escapeHtml(r.customer_name)}</b>
           <small>${escapeHtml(r.customer_email)}</small>
         </td>
-        <td>
-          <b>${escapeHtml(r.document_name)}</b>
-          <small>${escapeHtml(r.print_type)} · ${escapeHtml(r.number_of_copies)} copies</small>
-        </td>
+<td>
+  <b>${escapeHtml(r.document_name)}</b>
+  <small>${escapeHtml(r.print_type)} · ${escapeHtml(r.number_of_copies)} copies</small>
+  ${
+    r.file_path
+      ? `<button type="button" onclick="viewDocument('${r.id}')">
+           View / Download
+         </button>`
+      : '<small>No document attached</small>'
+  }
+</td>
         <td>
           ${escapeHtml(r.paper_size)} · ${escapeHtml(r.paper_type)}
           <small>${escapeHtml(r.ink_color)}</small>
@@ -216,4 +223,46 @@ window.updateStatus = async (id, status) => {
   }
 };
 
+window.viewDocument = async function(orderId) {
+  const newTab = window.open('about:blank', '_blank');
+
+  try {
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session) {
+      throw new Error('Your session has expired. Please log in again.');
+    }
+
+    const response = await fetch('/api/create-download', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${session.access_token}`
+      },
+      body: JSON.stringify({
+        order_id: orderId
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Could not open document.');
+    }
+
+    if (newTab) {
+      newTab.location.href = result.signedUrl;
+    } else {
+      window.location.href = result.signedUrl;
+    }
+
+  } catch (error) {
+    if (newTab) newTab.close();
+
+    alert(error.message);
+  }
+};
 init();

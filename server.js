@@ -24,6 +24,7 @@ const apiRoutes = {
 
   '/api/track-order': './api/track-order.js',
 '/api/order-history': './api/order-history.js',
+'/api/create-download': './api/create-download.js',
 };
 
 const server = http.createServer(async (req, res) => {
@@ -100,10 +101,11 @@ async function handleApi(req, res, pathname) {
   try {
     const { default: handler } = await import(apiFile);
 
-    const adapter = {
-      method: req.method,
-      body: parsedBody,
-    };
+const adapter = {
+  method: req.method,
+  headers: req.headers,
+  body: parsedBody,
+};
 
     await handler(adapter, {
       status(code) {
