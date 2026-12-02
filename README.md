@@ -1,4 +1,3 @@
-
 # PrintU — Campus Printing System
 
 PrintU is a campus printing management system designed to simplify the document printing process for university students and help printing staff manage incoming print requests.
@@ -10,6 +9,9 @@ PrintU is a campus printing management system designed to simplify the document 
 - **Project Path:** Path B
 - **Team Size:** 5 Members
 - **Platform:** Responsive Web Application
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Node.js
+- **Database:** Supabase
 
 ## Project Objectives
 
@@ -21,19 +23,22 @@ PrintU is a campus printing management system designed to simplify the document 
 ## Features
 
 ### Student Portal
+
 - Submit printing requests without creating an account.
 - Enter personal information and document details.
 - Choose print specifications, paper size, paper type, and number of copies.
 - Track the request status.
 
 ### Admin Portal
+
 - Secure login using Supabase Authentication.
 - View submitted student requests.
 - Monitor request statistics.
 - Search and filter requests.
 - Update printing order statuses.
 
-### Technology Stack
+## Technology Stack
+
 - HTML
 - CSS
 - JavaScript

@@ -1,0 +1,41 @@
+
+name: PrintU CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  node-check:
+    name: Node.js and JavaScript Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate package.json
+        run: node -e "JSON.parse(require('fs').readFileSync('package.json', 'utf8'))"
+
+      - name: Check server.js syntax
+        run: node --check server.js
+
+      - name: Check API and frontend JavaScript syntax
+        run: |
+          find api public -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
